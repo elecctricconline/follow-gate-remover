@@ -218,12 +218,10 @@
   chrome.storage.local.get({ disabledHosts: [] }).then(({ disabledHosts }) => {
     enabled = !disabledHosts.includes(location.hostname)
     if (!enabled) return
-    const rule = siteRules[location.hostname.replace(/^www\./, '')]
-    if (rule) {
-      const run = () => { if (rule()) removed++ }
-      if (document.readyState === 'loading') document.addEventListener('readystatechange', run, { once: true })
-      else run()
-    }
+    const rule = siteRules[location.hostname.replace(/^www\./, '')] || templateRule
+    const run = () => { if (rule()) removed++ }
+    if (document.readyState === 'loading') document.addEventListener('readystatechange', run, { once: true })
+    else run()
     new MutationObserver(schedule).observe(document, {
       childList: true, subtree: true, attributes: true,
       attributeFilter: ['class', 'style', 'open', 'hidden', 'aria-hidden']

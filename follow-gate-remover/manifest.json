@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Follow Gate Remover",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Closes \"follow me on X to unlock\" popups that cover content the page has already loaded.",
   "permissions": [
     "storage"

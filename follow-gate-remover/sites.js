@@ -33,5 +33,31 @@ var siteRules = {
     return true
   }
 }
+
+// One gate template is reused across many pages (miraqle.dev has six). It locks
+// its buttons until it finds a note named "<page>:open", so hiding the gate leaves
+// the page dead. Recognise the template by its script, so new pages work too.
+var TEMPLATE = [
+  /intent\/follow\?screen_name=/,
+  /JSON\.parse\(localStorage\.getItem\(CFG\.key\)/,
+  /\bst\.open\s*=\s*true;\s*save\(\)/
+]
+function templateRule() {
+  const script = [...document.scripts].find(el => TEMPLATE.every(part => part.test(el.textContent)))
+  const key = script?.textContent.match(/\bkey:\s*['"]([\w-]+:open)['"]/)?.[1]
+  if (!key) return false
+  // The page reads its note while loading, so it has to load once more. Try only
+  // once, in case the page wipes the note each time (as its "?reset" link does).
+  const tried = sessionStorage.getItem('follow-gate-remover')
+  sessionStorage.removeItem('follow-gate-remover')
+  let saved = {}
+  try { saved = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+  if (saved.open === true || tried) return false
+  localStorage.setItem(key, JSON.stringify({ ...saved, open: true }))
+  sessionStorage.setItem('follow-gate-remover', '1')
+  location.reload()
+  return true
+}
+
 var pageScriptsRan = false
 document.addEventListener('DOMContentLoaded', () => { pageScriptsRan = true })
