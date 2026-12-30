@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Follow Gate Remover</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body data-state="checking">
+  <svg id="scene" viewBox="0 0 300 128" aria-hidden="true">
+    <defs>
+      <clipPath id="arm-shape"><rect x="50" y="71" width="196" height="14" rx="7"/></clipPath>
+    </defs>
+    <path class="ground" d="M0 110H300V128H0z"/>
+    <path class="post" d="M236 110V92h-5v-9h4v5h10v-5h4v9h-5v18z"/>
+    <g id="arm">
+      <g clip-path="url(#arm-shape)">
+        <path class="arm-light" d="M50 71h196v14H50z"/>
+        <path class="arm-stripe" d="M50 71h34l-8 14H50zM112 71h28l-8 14h-28zM168 71h28l-8 14h-28zM224 71h28l-8 14h-28z"/>
+      </g>
+    </g>
+    <path class="post" d="M60 110V72a10 10 0 0 1 20 0v38z"/>
+    <circle class="pivot" cx="70" cy="78" r="4"/>
+  </svg>
+
+  <main>
+    <div role="status">
+      <h1 id="title">Checking this page</h1>
+      <p id="status"></p>
+    </div>
+    <div id="controls" hidden>
+      <label>
+        <span>Remove gates on this site</span>
+        <input type="checkbox" role="switch" id="enabled">
+      </label>
+      <button id="force">Remove the popup on screen</button>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
