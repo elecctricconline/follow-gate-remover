@@ -29,6 +29,8 @@ It works by itself. If it misses a popup, click the extension's icon and choose 
 
 It can only show content the page has already loaded, so it won't work on every site. It is built to leave logins, payments and captchas alone.
 
+Found a website that isn't supported? [Contact me on X](https://x.com/elecctricc) and I'll fix it.
+
 ## Is it safe?
 
 You don't have to take my word for it:
